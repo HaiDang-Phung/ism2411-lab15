@@ -135,3 +135,24 @@ plt.close()
 # Observation:
 # Seaborn's sns.barplot() reproduces the exact same ranking (South leading at $605,454.95) 
 # with cleaner built-in color shading and less styling code than raw Matplotlib.
+
+# EXERCISE 6
+# Business Question from lab: Which region has the most orders? Which has the highest average order value 
+# (total revenue / order count)?
+print("\n---EXERCISE 6---")
+region_summary = (
+    df.groupby("region")
+    .agg(
+        total_revenue=("revenue", "sum"),
+        order_count=("revenue", "count"),
+    )
+    .reset_index()
+)
+region_summary["avg_order_value"] = region_summary["total_revenue"] / region_summary["order_count"]
+print(region_summary.round(2))
+most_orders_reg = region_summary.loc[region_summary["order_count"].idxmax(), "region"]
+highest_aov_reg = region_summary.loc[region_summary["avg_order_value"].idxmax(), "region"]
+print(f"Most orders region: {most_orders_reg} | Highest AOV region: {highest_aov_reg}")
+
+# Finding: # South has the most orders with 1,465 orders, while North has the highest average order value (AOV) 
+# at $454.00 per order.
