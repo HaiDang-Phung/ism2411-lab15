@@ -121,3 +121,17 @@ plt.savefig("charts/q4_custom.png", dpi=150)
 plt.close()
 # Finding: Electronics leads all product categories with $622,376.87 in total revenue, outperforming 
 # second-place Furniture ($404,981.45) by over $217,000.
+
+# EXERCISE 5:
+print("\n---EXERCISE 5---")
+plt.figure(figsize=(8, 5))
+sns.barplot(data=region_rev, x="region", y="revenue", hue="region", palette="Blues_d", legend=False)
+plt.title("Total Revenue by Sales Region (Seaborn Version)", fontsize=14, fontweight="bold")
+plt.xlabel("Region", fontsize=11)
+plt.ylabel("Total Revenue ($)", fontsize=11)
+plt.tight_layout()
+plt.savefig("charts/Exercise 5_q1_revenue_by_region_seaborn.png", dpi=150)
+plt.close()
+# Observation:
+# Seaborn's sns.barplot() reproduces the exact same ranking (South leading at $605,454.95) 
+# with cleaner built-in color shading and less styling code than raw Matplotlib.
