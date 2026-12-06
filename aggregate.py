@@ -34,3 +34,35 @@ print(
 )
 # Business Question 1 Finding: The South region drove $605,454.95 in revenue, 
 # which is 28.6% above the regional average.
+
+# EXERCISE 2
+# Business Question: How does total revenue fluctuate across all 12 months?
+print("\n---EXERCISE 2---")
+df["month"] = df["order_date"].dt.month
+monthly_rev = df.groupby("month")["revenue"].sum().reset_index()
+print(monthly_rev)
+plt.figure(figsize=(10, 5))
+plt.plot(
+    monthly_rev["month"],
+    monthly_rev["revenue"],
+    marker="o",
+    linewidth=2,
+    color="#d95f02",
+)
+plt.title("Monthly Revenue Trend (Months 1–12)", fontsize=14, fontweight="bold")
+plt.xlabel("Month", fontsize=11)
+plt.ylabel("Total Revenue ($)", fontsize=11)
+plt.xticks(range(1, 13))
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.close()
+peak_row = monthly_rev.loc[monthly_rev["revenue"].idxmax()]
+peak_month = int(peak_row["month"])
+peak_month_rev = peak_row["revenue"]
+avg_month_rev = monthly_rev["revenue"].mean()
+pct_above_month = ((peak_month_rev - avg_month_rev) / avg_month_rev) * 100
+print(
+    f"Finding Q2: Month {peak_month} was the peak revenue month with "
+    f"${peak_month_rev:,.2f}, which is {pct_above_month:.1f}% above the monthly average."
+)
+# Business Question 2 Finding: December drove $199,684.11 in revenue, which is 26.5% above the monthly average.
