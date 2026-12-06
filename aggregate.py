@@ -66,3 +66,32 @@ print(
     f"${peak_month_rev:,.2f}, which is {pct_above_month:.1f}% above the monthly average."
 )
 # Business Question 2 Finding: December drove $199,684.11 in revenue, which is 26.5% above the monthly average.
+
+# EXERCISE 3
+# Business Question: How are individual order revenue amounts distributed?
+print("\n---EXERCISE 3---")
+median_rev = df["revenue"].median()
+mean_rev = df["revenue"].mean()
+pct_diff_skew = ((mean_rev - median_rev) / median_rev) * 100
+print(f"Median order revenue: ${median_rev:,.2f}")
+print(f"Mean order revenue:   ${mean_rev:,.2f} ({pct_diff_skew:.1f}% above median)")
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="#1b9e77", edgecolor="black", alpha=0.85)
+plt.axvline(mean_rev, color="red", linestyle="--", linewidth=1.5, label=f"Mean: ${mean_rev:,.2f}")
+plt.axvline(median_rev, color="navy", linestyle="-", linewidth=1.5, label=f"Median: ${median_rev:,.2f}")
+plt.title("Distribution of Order Revenue", fontsize=14, fontweight="bold")
+plt.xlabel("Order Revenue ($)", fontsize=11)
+plt.ylabel("Number of Orders", fontsize=11)
+plt.legend()
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.close()
+# Write one sentence stating whether the distribution is right-skewed, left-skewed, or approximately symmetric, 
+# and what that means for a business analyst choosing between mean and median?
+# Because the mean is higher than the median and the right tail extends further, the
+# distribution is right-skewed. Therefore, the business analyst should rely on the median as the primary
+# measure of typical order size so extreme high-value outliers do not distort expectations.
+
+# Business Question 3 Finding: The median order revenue is $144.99 compared to the mean of $409.32 (which is 
+# 182.3% higher than the median), showing a strongly right-skewed distribution where high-value outlier orders 
+# pull the average up.
