@@ -1,3 +1,27 @@
+"""
+SELF-ASSESSMENT REFLECTION:
+1. Look at each of your four charts. If someone who had never seen this dataset looked at them for 10 seconds, 
+could they state the key finding? If not, what needs to change — the chart type, the labels, or the title?
+- Yes, I think someone looking at my four charts for just 10 seconds could easily state the key finding without 
+having seen the dataset before. Because I made sure every chart has a clear title, straightforward axis labels, 
+and distinct colors so the tallest bar or peak month stands out right away.
+
+2. The capstone requires you to state your findings as numbers with context: 
+"Region X drove $Y in revenue, which is Z% above the average." Practice writing that sentence for each of your 
+three required charts.
+- Q1 (Revenue by Region): The South region drove $605,454.95 in revenue, which is 28.6% above the regional average.
+- Q2 (Monthly Revenue Trend): December drove $199,684.11 in revenue, which is 26.5% above the monthly average.
+- Q3 (Order Size Distribution): The median order revenue is $144.99 compared to the mean of $409.32 (which is 
+182.3% higher than the median), showing a strongly right-skewed distribution where high-value outlier orders 
+pull the average up.
+3. This lab is the capstone dress rehearsal. What felt difficult or unclear? Note it now — the capstone is a 
+longer version of exactly this workflow, and Module 16 gives you dedicated time to finish.
+- The trickiest part for me at first was making sure the charts/ folder existed before calling plt.savefig(), 
+converting order_date with pd.to_datetime() before extracting .dt.month, and adjusting the figure width on 
+Q4 so long category labels like Office Supplies would not overlap. I also realized how important it is to 
+call plt.close() after saving each chart so plots do not overlap. Going through this dress rehearsal now gives 
+me a clear checklist to follow when working on my full capstone project.
+"""
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
